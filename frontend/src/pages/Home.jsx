@@ -12,7 +12,6 @@ import {
   Navigation,
   Globe,
   Bell,
-  LogOut,
 } from 'lucide-react';
 
 const Home = () => {
@@ -20,9 +19,14 @@ const Home = () => {
   const { user, logout } = useAuth();
 
   const destinations = [
-    { id: 'd1', name: 'Red Fort (Lal Qila)', city: 'Delhi', img: '/assets/images/red_fort.png', path: '/map' },
-    { id: 'd2', name: 'Taj Mahal', city: 'Agra', img: '/assets/images/taj_mahal.png', path: '/map' },
-    { id: 'd3', name: 'Hawa Mahal', city: 'Jaipur', img: 'https://images.unsplash.com/photo-1603213076451-396a8047970d?auto=format&fit=crop&q=80', path: '/map' },
+    { id: 'd1', name: 'Red Fort (Lal Qila)', city: 'Delhi',   img: '/assets/images/red_fort.png',        path: '/map' },
+    { id: 'd2', name: 'Taj Mahal',           city: 'Agra',    img: '/assets/images/taj_mahal.png',       path: '/map' },
+    { id: 'd3', name: 'Hawa Mahal',          city: 'Jaipur',  img: '/assets/images/hawa_mahal.png',      path: '/map' },
+    { id: 'd4', name: 'Golden Temple',       city: 'Amritsar',img: '/assets/images/golden_temple.png',   path: '/map' },
+    { id: 'd5', name: 'India Gate',          city: 'Delhi',   img: '/assets/images/india_gate.png',      path: '/map' },
+    { id: 'd6', name: 'Mysore Palace',       city: 'Mysore',  img: '/assets/images/mysore_palace.png',   path: '/map' },
+    { id: 'd7', name: 'Qutub Minar',         city: 'Delhi',   img: '/assets/images/qutub_minar.png',     path: '/map' },
+    { id: 'd8', name: 'Gateway of India',    city: 'Mumbai',  img: '/assets/images/gateway_of_india.png',path: '/map' },
   ];
 
   const services = [
@@ -35,7 +39,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-adaptive pb-24 lg:pb-8">
+    <div className="min-h-screen bg-adaptive pb-16 lg:pb-6">
       <div className="w-full pt-4 lg:pt-8">
         
         {/* ── Header Section ── */}
@@ -48,12 +52,7 @@ const Home = () => {
               Hello, <span className="text-primary-500 font-bold">{user?.name?.split(' ')[0] || 'Traveler'}</span>
             </p>
           </div>
-          <button 
-            onClick={logout}
-            className="w-12 h-12 rounded-2xl flex items-center justify-center bg-adaptive border border-adaptive text-dim hover:text-rose-500 hover:bg-rose-500/5 transition-all shadow-sm"
-          >
-            <LogOut className="w-6 h-6" />
-          </button>
+          {/* Logout button moved to Header */}
         </div>
 
         {/* ── Search Bar ── */}

@@ -131,7 +131,7 @@ const Profile = () => {
       <button onClick={() => setActivePanel(null)} className="flex items-center gap-2 text-white/50 text-sm mb-2 hover:text-white/80 transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back
       </button>
-      <h2 className="text-lg font-bold text-white mb-4">Notifications</h2>
+      <h2 className="text-lg font-bold text-main mb-4">Notifications</h2>
 
       <div className="glass-card overflow-hidden" style={{ padding: 0 }}>
         {[
@@ -149,8 +149,8 @@ const Profile = () => {
               <Icon className="w-5 h-5" style={{ color }} />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-semibold text-white">{label}</p>
-              <p className="text-xs text-white/35">{desc}</p>
+              <p className="text-sm font-semibold text-main">{label}</p>
+              <p className="text-xs text-dim">{desc}</p>
             </div>
             <Toggle enabled={notif[key]} onToggle={() => setNotif(key, !notif[key])} color={color} />
           </div>
@@ -161,7 +161,7 @@ const Profile = () => {
         {Object.values(notif).every(v => !v)
           ? <BellOff className="w-5 h-5 text-white/30" />
           : <Bell className="w-5 h-5 text-primary-400" />}
-        <p className="text-sm text-white/50">
+        <p className="text-sm text-dim">
           {Object.values(notif).filter(Boolean).length} notification type{Object.values(notif).filter(Boolean).length !== 1 ? 's' : ''} enabled
         </p>
       </div>
@@ -174,20 +174,20 @@ const Profile = () => {
       <button onClick={() => setActivePanel(null)} className="flex items-center gap-2 text-white/50 text-sm mb-2 hover:text-white/80 transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back
       </button>
-      <h2 className="text-lg font-bold text-white mb-4">Account Settings</h2>
+      <h2 className="text-lg font-bold text-main mb-4">Account Settings</h2>
 
       {/* Edit Info */}
       <div className="glass-card p-5 space-y-4">
-        <p className="text-xs text-white/40 uppercase font-semibold tracking-wider">Personal Information</p>
+        <p className="text-xs text-dim uppercase font-semibold tracking-wider">Personal Information</p>
         {[
           { icon: User,  label: 'Full Name',     key: 'name',  type: 'text',  placeholder: 'Your name' },
           { icon: Mail,  label: 'Email',         key: 'email', type: 'email', placeholder: 'your@email.com', readOnly: true },
           { icon: Phone, label: 'Phone Number',  key: 'phone', type: 'tel',   placeholder: '+91 9876543210' },
         ].map(({ icon: Icon, label, key, type, placeholder, readOnly }) => (
           <div key={key}>
-            <label className="block text-xs text-white/40 mb-1.5">{label}</label>
+            <label className="block text-xs text-dim mb-1.5">{label}</label>
             <div className="relative">
-              <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25" />
+              <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-dim/40" />
               <input
                 type={type}
                 value={accountForm[key] || ''}
@@ -216,7 +216,7 @@ const Profile = () => {
 
       {/* Change Password */}
       <div className="glass-card p-5 space-y-4">
-        <p className="text-xs text-white/40 uppercase font-semibold tracking-wider">Change Password</p>
+        <p className="text-xs text-dim uppercase font-semibold tracking-wider">Change Password</p>
         {[
           { label: 'Current Password', key: 'current' },
           { label: 'New Password',     key: 'next' },
@@ -249,7 +249,7 @@ const Profile = () => {
 
       {/* Danger Zone */}
       <div className="glass-card p-5 space-y-3">
-        <p className="text-xs text-white/40 uppercase font-semibold tracking-wider">Danger Zone</p>
+        <p className="text-xs text-dim uppercase font-semibold tracking-wider">Danger Zone</p>
         <button className="w-full flex items-center gap-3 py-3 rounded-xl text-sm font-medium transition-all"
           style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)', color: '#f87171' }}>
           <Trash2 className="w-4 h-4 ml-3" /> Delete Account
@@ -363,7 +363,7 @@ const Profile = () => {
                 style={{ background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.18)' }}>
                 <Icon className="w-5 h-5 text-primary-400" />
               </div>
-              <span className="flex-1 text-sm font-medium text-white/80 text-left">{label}</span>
+              <span className="flex-1 text-sm font-medium text-main text-left">{label}</span>
               <ChevronRight className="w-4 h-4 text-white/20" />
             </button>
           ))}
@@ -388,7 +388,7 @@ const Profile = () => {
         <div className="flex items-center gap-3 px-5 py-4">
           <button onClick={() => activePanel ? setActivePanel(null) : navigate('/')}
             className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.07)' }}>
-            <ArrowLeft className="w-5 h-5 text-white" />
+            <ArrowLeft className="w-5 h-5 text-main" />
           </button>
           <h1 className="text-lg font-bold text-main">{activePanel ? activePanel.charAt(0).toUpperCase() + activePanel.slice(1) : 'Profile'}</h1>
         </div>

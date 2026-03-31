@@ -13,7 +13,7 @@ const Layout = () => {
       {isMap ? (
         <Outlet />
       ) : (
-        <main className="animate-fade-in pb-24 lg:pb-20 lg:pt-24 w-full px-5 lg:px-8">
+        <main className="animate-fade-in pb-16 lg:pb-12 lg:pt-24 w-full px-5 lg:px-8">
           <Outlet />
         </main>
       )}

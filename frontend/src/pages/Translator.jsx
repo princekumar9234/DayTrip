@@ -35,6 +35,8 @@ const Translator = () => {
   const [targetLang, setTargetLang] = useState("hi");
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [micError, setMicError] = useState('');
 
   const handleTranslate = async () => {
     if (!inputText.trim()) return;
@@ -55,25 +57,77 @@ const Translator = () => {
     }
   };
 
-  const handleVoiceInput = () => {
+  const handleVoiceInput = async () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
     if (!SpeechRecognition) {
-      alert("Voice recognition is not supported in this browser.");
+      setMicError('Voice recognition not supported. Please use Chrome or Edge.');
+      return;
+    }
+
+    // If already listening, stop
+    if (isListening) {
+      setIsListening(false);
+      return;
+    }
+
+    setMicError('');
+
+    // Request mic permission first
+    try {
+      await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err) {
+      setMicError('Mic permission denied. Please allow microphone access in browser settings.');
       return;
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = sourceLang === 'en' ? 'en-US' : (sourceLang === 'hi' ? 'hi-IN' : sourceLang);
-    recognition.start();
+    
+    const localeMap = {
+      'en': 'en-US', 'hi': 'hi-IN', 'fr': 'fr-FR',
+      'es': 'es-ES', 'de': 'de-DE', 'ja': 'ja-JP',
+      'ko': 'ko-KR', 'zh': 'zh-CN',
+    };
+    recognition.lang = localeMap[sourceLang] || sourceLang;
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    setIsListening(true);
+    
+    try {
+      recognition.start();
+    } catch(e) {
+      setIsListening(false);
+      setMicError('Could not start mic. Please try again.');
+      return;
+    }
+
+    recognition.onstart = () => setIsListening(true);
 
     recognition.onresult = (event) => {
       const transcript = event.results[0][0].transcript;
       setInputText(transcript);
+      setIsListening(false);
+      setMicError('');
     };
 
     recognition.onerror = (event) => {
-      console.error("Speech recognition error:", event.error);
+      setIsListening(false);
+      if (event.error === 'not-allowed') {
+        setMicError('Mic access denied. Allow microphone in browser settings.');
+      } else if (event.error === 'no-speech') {
+        setMicError('No speech detected. Please speak clearly and try again.');
+      } else if (event.error === 'network') {
+        // Network error is common on localhost — it means Chrome can't reach Google's speech servers.
+        // Silently fail and show a helpful non-blocking message.
+        setMicError('Network error: Chrome needs internet to process speech. Try typing instead, or use HTTPS.');
+      } else {
+        setMicError(`Mic error: ${event.error}. Please try again.`);
+      }
     };
+
+    recognition.onend = () => setIsListening(false);
   };
 
   const handleSwap = () => {
@@ -169,19 +223,29 @@ const Translator = () => {
             <div className="flex items-center gap-2">
               <Search className="w-3.5 h-3.5" />
               <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">Source Text</span>
+              {isListening && (
+                <span className="flex items-center gap-1 text-rose-400 text-[10px] font-bold animate-pulse">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 inline-block"></span>
+                  Listening...
+                </span>
+              )}
             </div>
             <button
               onClick={handleVoiceInput}
-              className="w-7 h-7 rounded-lg flex items-center justify-center bg-primary-500/10 text-primary-400 hover:bg-primary-500/20 active:scale-95 transition-all"
-              title="Voice Input"
+              className={`w-8 h-8 rounded-lg flex items-center justify-center active:scale-95 transition-all ${
+                isListening
+                  ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/40 animate-pulse'
+                  : 'bg-primary-500/10 text-primary-400 hover:bg-primary-500/20'
+              }`}
+              title={isListening ? "Stop Listening" : "Voice Input"}
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-4 h-4" />
             </button>
           </div>
           <textarea
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
-            placeholder="Type or paste text here..."
+            placeholder={isListening ? "Speak now... I'm listening 🎙️" : "Type or paste text here..."}
             className="w-full bg-transparent p-5 min-h-[160px] resize-none outline-none text-main text-lg placeholder:text-dim/40"
           />
           <div className="px-5 py-2 flex justify-end text-[10px] font-medium text-dim/60">
